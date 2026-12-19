@@ -17,14 +17,14 @@ const geistMono = { variable: "--font-geist-mono" };
 
 const miniappEmbed = {
   version: "1",
-  imageUrl: "https://qryptolauncher.com",
+  imageUrl: "https://qryptolauncher.com/og-image.png",
   button: {
     title: "Launch Token or NFT",
     action: {
       type: "launch_miniapp",
       name: "QryptoLauncher",
       url: "https://qryptolauncher.com",
-      splashImageUrl: "https://qryptolauncher.com",
+      splashImageUrl: "https://qryptolauncher.com/logo.webp",
       splashBackgroundColor: "#000000",
     },
   },

@@ -12,11 +12,11 @@ export async function GET() {
       name: "QryptoLauncher",
       iconUrl: "https://qryptolauncher.com/icon.png",
       homeUrl: "https://qryptolauncher.com",
-      imageUrl: "https://qryptolauncher.com/og-image.png",
+      imageUrl: "https://qryptolauncher.com/",
       buttonTitle: "Launch Token or NFT",
       splashImageUrl: "https://qryptolauncher.com/logo.webp",
       splashBackgroundColor: "#000000",
-      subtitle: "No-code ERC20 & NFT launchpad",
+      subtitle: "No-code ERC20, NFT launchpad",
       description:
         "Create, test, and launch ERC20 tokens and ERC721 NFT collections on Base and Arc without writing Solidity.",
       primaryCategory: "developer-tools",
