@@ -9,10 +9,26 @@ import {
   SOCIAL_LINKS,
 } from "@/lib/seo/constants";
 
-import {GoogleTagManager} from '@next/third-parties/google';
+import { GoogleTagManager } from "@next/third-parties/google";
+import { FarcasterProvider } from "@/components/farcaster-provider";
 
 const geistSans = { variable: "--font-geist-sans" };
 const geistMono = { variable: "--font-geist-mono" };
+
+const miniappEmbed = {
+  version: "1",
+  imageUrl: "https://qryptolauncher.com",
+  button: {
+    title: "Launch Token or NFT",
+    action: {
+      type: "launch_miniapp",
+      name: "QryptoLauncher",
+      url: "https://qryptolauncher.com",
+      splashImageUrl: "https://qryptolauncher.com",
+      splashBackgroundColor: "#000000",
+    },
+  },
+};
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -34,8 +50,9 @@ export const metadata = {
     site: TWITTER_HANDLE,
   },
 
-    other: {
-    'base:app_id': '6a7560f885896ee8433312dc',
+  other: {
+    "base:app_id": "6a7560f885896ee8433312dc",
+    "fc:miniapp": JSON.stringify(miniappEmbed),
   },
 };
 
@@ -62,7 +79,7 @@ export default function RootLayout({ children }) {
             }),
           }}
         />
-        {children}
+        <FarcasterProvider>{children}</FarcasterProvider>
         <footer className="border-t border-white/10 px-4 py-8 text-center text-sm text-zinc-400">
           <div className="mx-auto max-w-6xl flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-4">
             <Link href="/about" className="hover:text-white transition-colors">
