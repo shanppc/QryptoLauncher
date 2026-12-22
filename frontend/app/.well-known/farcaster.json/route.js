@@ -12,9 +12,9 @@ export async function GET() {
       name: "QryptoLauncher",
       iconUrl: "https://qryptolauncher.com/icon.png",
       homeUrl: "https://qryptolauncher.com",
-      imageUrl: "https://qryptolauncher.com/",
+      imageUrl: "https://qryptolauncher.com/og-image.png",
       buttonTitle: "Launch Token or NFT",
-      splashImageUrl: "https://qryptolauncher.com/logo.webp",
+      splashImageUrl: "https://qryptolauncher.com/splash.png",
       splashBackgroundColor: "#000000",
       subtitle: "No-code ERC20, NFT launchpad",
       description:

@@ -24,7 +24,7 @@ const miniappEmbed = {
       type: "launch_miniapp",
       name: "QryptoLauncher",
       url: "https://qryptolauncher.com",
-      splashImageUrl: "https://qryptolauncher.com/logo.webp",
+      splashImageUrl: "https://qryptolauncher.com/splash.png",
       splashBackgroundColor: "#000000",
     },
   },
