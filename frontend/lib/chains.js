@@ -23,7 +23,7 @@ export const arc = defineChain({
   },
 });
 
-export const SUPPORTED_CHAINS = [base, arc];
+export const SUPPORTED_CHAINS = [base, arc, sepolia];
 
 export const DEFAULT_CHAIN = SUPPORTED_CHAINS[0];
 

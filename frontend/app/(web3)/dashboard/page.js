@@ -10,6 +10,7 @@ import {
 } from "@/lib/contracts";
 import { SUPPORTED_CHAINS, SUPPORTED_NETWORKS_LABEL } from "@/lib/chains";
 import { Card } from "@/components/ui";
+import { ImportToWalletButton } from "@/components/import-to-wallet-button";
 
 // Per-item fields we batch through multicall
 const ERC20_FIELDS = ["name", "symbol", "totalSupply"];
@@ -77,6 +78,7 @@ function ItemList({ title, empty, loading, items, columns, explorerUrl }) {
                   </th>
                 ))}
                 <th className="px-4 py-2.5 font-medium">Address</th>
+                <th className="px-4 py-2.5 font-medium">Wallet</th>
               </tr>
             </thead>
             <tbody>
@@ -96,6 +98,7 @@ function ItemList({ title, empty, loading, items, columns, explorerUrl }) {
                       explorerUrl={explorerUrl}
                     />
                   </td>
+                  <td className="px-4 py-3">{item.action}</td>
                 </tr>
               ))}
             </tbody>
@@ -158,13 +161,23 @@ export default function DashboardPage() {
   const tokenRows = chunk(tokenData ?? [], ERC20_FIELDS.length).map(
     (group, i) => {
       const [name, symbol, supply] = group.map((r) => r?.result);
+      const tokenAddr = (myTokens ?? [])[i];
       return {
-        address: (myTokens ?? [])[i],
+        address: tokenAddr,
         cells: [
           name ?? "—",
           symbol ?? "—",
           supply === undefined ? "—" : formatUnits(supply, 18),
         ],
+        action: (
+          <ImportToWalletButton
+            type="ERC20"
+            address={tokenAddr}
+            symbol={symbol ?? ""}
+            decimals={18}
+            size="sm"
+          />
+        ),
       };
     }
   );
@@ -172,14 +185,23 @@ export default function DashboardPage() {
   const collectionRows = chunk(collectionData ?? [], ERC721_FIELDS.length).map(
     (group, i) => {
       const [name, symbol, maxSupply, minted] = group.map((r) => r?.result);
+      const collectionAddr = (myCollections ?? [])[i];
       return {
-        address: (myCollections ?? [])[i],
+        address: collectionAddr,
         cells: [
           name ?? "—",
           symbol ?? "—",
           maxSupply === undefined ? "—" : String(maxSupply),
           minted === undefined ? "—" : String(minted),
         ],
+        action: (
+          <ImportToWalletButton
+            type="ERC721"
+            address={collectionAddr}
+            mintedCount={minted}
+            size="sm"
+          />
+        ),
       };
     }
   );

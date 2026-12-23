@@ -13,6 +13,7 @@ import { erc20Factory, Erc20FactoryAbi } from "@/lib/contracts";
 import { parseContractError } from "@/lib/errors";
 import { SUPPORTED_CHAINS } from "@/lib/chains";
 import { Card, Field, StatusBanner, inputClass } from "@/components/ui";
+import { ImportToWalletButton } from "@/components/import-to-wallet-button";
 import { trackEvent } from "@/utils/track";
 import { appendBuilderSuffix } from "@/utils/baseBuilder";
 import { useEthPrice } from "@/hooks/useEthPrice";
@@ -33,6 +34,7 @@ export default function Erc20Page() {
   const [phase, setPhase] = useState("idle");
   const [localError, setLocalError] = useState("");
   const [txHash, setTxHash] = useState(undefined);
+  const [deployedSymbol, setDeployedSymbol] = useState("");
 
   // --- Tracking refs --------------------------------------------------------
   // Fires token_form_started only once per form session (reset on new deploy).
@@ -150,6 +152,7 @@ export default function Erc20Page() {
   async function onSubmit(e) {
     e.preventDefault();
     setTxHash(undefined);
+    setDeployedSymbol("");
     // Reset per-tx tracking guards for new attempt.
     deploySuccessFiredRef.current = false;
     waitErrorFiredRef.current = false;
@@ -169,7 +172,9 @@ export default function Erc20Page() {
 
     try {
       // Snapshot symbol before the form is cleared.
-      pendingSymbolRef.current = form.symbol.trim();
+      const symbolSnapshot = form.symbol.trim();
+      pendingSymbolRef.current = symbolSnapshot;
+      setDeployedSymbol(symbolSnapshot);
       setPhase("signature");
       // Append ERC-8021 Base Builder attribution suffix before signing.
       const dataSuffix = appendBuilderSuffix("", chainId);
@@ -291,10 +296,21 @@ export default function Erc20Page() {
           />
 
           {tokenAddress && (
-            <p className="break-all text-sm text-zinc-400">
-              Token address:{" "}
-              <span className="font-mono text-zinc-200">{tokenAddress}</span>
-            </p>
+            <div className="mt-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                Token Ready
+              </p>
+              <p className="mt-1 break-all font-mono text-xs text-emerald-200">
+                {tokenAddress}
+              </p>
+              <ImportToWalletButton
+                type="ERC20"
+                address={tokenAddress}
+                symbol={deployedSymbol}
+                decimals={18}
+                className="mt-3"
+              />
+            </div>
           )}
         </form>
       </Card>

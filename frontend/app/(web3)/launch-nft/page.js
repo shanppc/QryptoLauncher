@@ -19,6 +19,7 @@ import { parseContractError } from "@/lib/errors";
 import { SUPPORTED_CHAINS } from "@/lib/chains";
 import { uploadImage, uploadMetadataFolder } from "@/lib/pinata";
 import { Card, Field, StatusBanner, inputClass } from "@/components/ui";
+import { ImportToWalletButton } from "@/components/import-to-wallet-button";
 import { trackEvent } from "@/utils/track";
 import { appendBuilderSuffix } from "@/utils/baseBuilder";
 import { useEthPrice } from "@/hooks/useEthPrice";
@@ -361,6 +362,27 @@ export default function Erc721Page() {
 
   const mintBusy = mintStatus === "signature" || mintStatus === "pending";
 
+  const mintedTokenId = useMemo(() => {
+    if (!mintReceipt || mintReceipt.status === "reverted" || !validMintAddress) {
+      return null;
+    }
+    try {
+      const logs = parseEventLogs({
+        abi: Erc721TokenAbi,
+        eventName: "Transfer",
+        logs: mintReceipt.logs,
+      });
+      const mintLog = logs.find(
+        (l) => l.address?.toLowerCase() === validMintAddress.toLowerCase()
+      );
+      return mintLog?.args?.tokenId !== undefined
+        ? mintLog.args.tokenId.toString()
+        : null;
+    } catch {
+      return null;
+    }
+  }, [mintReceipt, validMintAddress]);
+
   function failMint(msg) {
     setMintLocalError(msg);
     setMintPhase("error");
@@ -653,6 +675,17 @@ export default function Erc721Page() {
                         )}
                       </p>
                     )}
+
+                    {collectionInfo.totalMinted !== undefined &&
+                      collectionInfo.totalMinted > 0n && (
+                        <ImportToWalletButton
+                          type="ERC721"
+                          address={validMintAddress}
+                          mintedCount={collectionInfo.totalMinted}
+                          size="sm"
+                          className="mt-1"
+                        />
+                      )}
                   </div>
                 ) : (
                   <p className="text-xs text-amber-400">
@@ -725,6 +758,23 @@ export default function Erc721Page() {
               txHash={mintTxHash}
               explorerUrl={explorerUrl}
             />
+
+            {mintedTokenId !== null && validMintAddress && (
+              <div className="mt-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                  NFT Minted (Token #{mintedTokenId})
+                </p>
+                <p className="mt-1 break-all font-mono text-xs text-emerald-200">
+                  {validMintAddress}
+                </p>
+                <ImportToWalletButton
+                  type="ERC721"
+                  address={validMintAddress}
+                  tokenId={mintedTokenId}
+                  className="mt-3"
+                />
+              </div>
+            )}
           </form>
         </Card>
       )}
